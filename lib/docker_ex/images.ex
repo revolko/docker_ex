@@ -96,4 +96,31 @@ defmodule DockerEx.Images do
     |> Utils.maybe_query_params(query_parameters)
     |> Client.post_streamed("")
   end
+
+  @doc """
+  Imports archived image
+
+  ## Parameters
+
+   * `archived_image` - archived image binary
+
+  ## Options
+
+  The options are optional query parameters of the `POST /images/load` endpoint.
+  See: `https://docs.docker.com/reference/api/engine/version/v1.52/#tag/Image/operation/ImageLoad`
+
+  ## Examples
+
+      iex> DockerEx.Images.import_image(archived_image)
+      {:ok, [%{"stream" => "Loaded image: image:tag"}]}
+
+  """
+  @doc since: "0.1.2"
+  def import_image(archived_image, opts \\ []) do
+    query_parameters = Utils.encode_query([], opts)
+
+    "/images/load"
+    |> Utils.maybe_query_params(query_parameters)
+    |> Client.post_streamed(archived_image)
+  end
 end
