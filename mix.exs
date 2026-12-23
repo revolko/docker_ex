@@ -2,7 +2,7 @@ defmodule DockerEx.MixProject do
   use Mix.Project
 
   @source_url "https://github.com/revolko/docker_ex"
-  @version "0.1.2"
+  @version "0.1.3"
 
   def project do
     [

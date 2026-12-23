@@ -123,4 +123,35 @@ defmodule DockerEx.Images do
     |> Utils.maybe_query_params(query_parameters)
     |> Client.post_streamed(archived_image)
   end
+
+  @doc """
+  Deletes image
+
+  ## Parameters
+
+   * `name` - name or ID of the image
+
+  ## Options
+
+  The options are optional query parameters of the `DELETE /images` endpoint.
+  See: `https://docs.docker.com/reference/api/engine/version/v1.52/#tag/Image/operation/ImageDelete`
+
+  ## Examples
+
+      iex> DockerEx.Images.delete_image(name)
+      {:ok,
+        "[{\"Untagged\":\"name\"},{\"Deleted\":\"sha256:....\"},{\"Deleted\":\"sha256:....\"}]"}
+
+      iex> DockerEx.Images.delete_image(name)
+      {:error, {404, "Not Found", %{"message" => "No such image: name:latest"}}}
+
+  """
+  @doc since: "0.1.3"
+  def delete_image(name, opts \\ []) do
+    query_parameters = Utils.encode_query([], opts)
+
+    "/images/#{name}"
+    |> Utils.maybe_query_params(query_parameters)
+    |> Client.delete()
+  end
 end
